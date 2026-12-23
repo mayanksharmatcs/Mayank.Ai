@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Mayank Sharma — Copilot Studio Solution Architect, Power Platform Solution Architect and Microsoft 365 Solution Architect in Stockholm. Production Copilot Studio agents, Azure AI Foundry, Power Platform governance and Microsoft 365 architecture." />
+<link rel="icon" href="data:," />
+<title>Mayank Sharma — Copilot Studio, Power Platform &amp; Microsoft 365 Solution Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0a1020; --panel:#0e1628; --panel2:#111c33;
+    --line:rgba(148,163,255,.16); --line2:rgba(148,163,255,.28);
+    --text:#eef2ff; --muted:#a7b2cc; --muted2:#7e8cab;
+    --violet:#8b5cf6; --blue:#3b82f6; --cyan:#06b6d4; --teal:#2dd4bf; --green:#34d399;
+    --grad:linear-gradient(92deg,#a78bfa 0%,#60a5fa 48%,#22d3ee 100%);
+    --radius:18px; --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  #stars{position:fixed;inset:0;width:100%;height:100%;max-width:100vw;z-index:0;pointer-events:none;opacity:.75}
+  .glow{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;opacity:.32}
+  .glow.a{width:560px;height:560px;background:#4c1d95;top:-220px;right:-140px}
+  .glow.b{width:480px;height:480px;background:#0e3a5c;bottom:-200px;left:-160px}
+  header,main,footer{position:relative;z-index:1}
+  h1,h2,h3{font-family:"Sora","Manrope",sans-serif;line-height:1.12;margin:0;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,11,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;min-height:72px}
+  .brand{text-decoration:none;line-height:1.15;flex:none;padding:10px 0}
+  .brand b{white-space:nowrap;font-family:"Sora",sans-serif;font-size:1.22rem;font-weight:800;letter-spacing:-.02em}
+  .brand b .lt{color:var(--cyan)} .brand b .ai{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand>span{display:block;font-size:.72rem;font-weight:700;color:var(--cyan);letter-spacing:.04em}
+  .nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;
+    padding:12px 13px;border-radius:10px;position:relative;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.active{color:var(--text)}
+  .nav-links a.active::after{content:"";position:absolute;left:13px;right:13px;bottom:6px;height:2px;border-radius:2px;background:var(--grad)}
+  .nav-cta{
+    flex:none;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--text);
+    border:1px solid var(--line2);border-radius:999px;padding:11px 22px;min-height:46px;
+    display:inline-flex;align-items:center;background:rgba(255,255,255,.03);transition:border-color .2s,background .2s;
+  }
+  .nav-cta:hover{border-color:var(--cyan);background:rgba(6,182,212,.08)}
+  .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:12px;color:var(--text);width:48px;height:48px;cursor:pointer;font-size:1.25rem}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:84px;padding-bottom:40px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
+    border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.08);
+    color:#6ee7b7;font-weight:700;font-size:.88rem;
+  }
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,4.35rem);font-weight:800;margin:26px 0 24px}
+  .hero .lede{color:var(--muted);font-size:1.13rem;max-width:36rem}
+  .hero .lede b{color:var(--text)}
+  .role-pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;max-width:38rem}
+  .role-pillars span{padding:10px 16px;border-radius:999px;font-weight:800;font-size:.9rem;color:#e0e7ff;background:rgba(139,92,246,.14);border:1px solid rgba(167,139,250,.45)}
+  .role-pillars span:nth-child(2){background:rgba(59,130,246,.12);border-color:rgba(96,165,250,.45)}
+  .role-pillars span:nth-child(3){background:rgba(6,182,212,.1);border-color:rgba(34,211,238,.45)}
+  .principle{
+    margin:32px 0;padding:20px 24px;border-left:3px solid var(--violet);
+    background:rgba(139,92,246,.07);border-radius:0 14px 14px 0;max-width:36rem;
+    font-style:italic;color:#c6cfee;font-size:1.05rem;
+  }
+  .principle .q{color:var(--violet);font-style:normal;font-weight:800}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1rem;
+    padding:15px 30px;border-radius:999px;min-height:54px;border:1px solid transparent;cursor:pointer;
+    font-family:inherit;transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .btn.primary{background:var(--grad);color:#fff;box-shadow:0 10px 34px rgba(99,102,241,.38)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(99,102,241,.5)}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--violet)}
+  .btn.ghost:hover{transform:translateY(-2px);border-color:var(--cyan)}
+  .hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--muted2);font-size:.92rem;font-weight:600}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{flex:none}
+
+  /* Orbital visual */
+  .orbit-box{position:relative;min-height:520px}
+  .orbit{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(430px,calc(100% - 96px));aspect-ratio:1}
+  .ring{position:absolute;inset:0;border:1px dashed rgba(139,92,246,.4);border-radius:50%;animation:spin 70s linear infinite}
+  .ring.r2{inset:15%;border-color:rgba(6,182,212,.3);animation-duration:50s;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .core{
+    position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+    width:148px;height:148px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    background:radial-gradient(circle at 35% 30%,#1b2a4d,#0b1226 72%);
+    border:2px solid var(--violet);box-shadow:0 0 44px rgba(139,92,246,.45),inset 0 0 30px rgba(59,130,246,.25);
+    text-align:center;
+  }
+  .core b{font-family:"Sora",sans-serif;font-size:.82rem;letter-spacing:.14em}
+  .core small{color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.06em}
+  .node{
+    position:absolute;width:86px;height:86px;border-radius:50%;transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+    background:rgba(14,22,40,.92);border:1.5px solid var(--line2);font-size:.66rem;font-weight:800;color:var(--muted);
+    padding:6px;line-height:1.25;
+  }
+  .node svg{margin-bottom:1px}
+  .node.n1{left:50%;top:0;border-color:rgba(45,212,191,.65);color:#99f6e4}
+  .node.n2{left:100%;top:50%;border-color:rgba(244,114,182,.55);color:#fbcfe8}
+  .node.n3{left:50%;top:100%;border-color:rgba(96,165,250,.6);color:#bfdbfe}
+  .node.n4{left:0;top:50%;border-color:rgba(167,139,250,.65);color:#ddd6fe}
+  .float-card{
+    position:absolute;display:flex;gap:13px;align-items:center;padding:14px 18px;border-radius:14px;
+    background:rgba(16,25,47,.88);border:1px solid var(--line2);backdrop-filter:blur(8px);
+    box-shadow:0 18px 44px rgba(0,0,0,.45);animation:floaty 6s ease-in-out infinite;max-width:280px;
+  }
+  .float-card .ic{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(6,182,212,.14)}
+  .float-card b{font-family:"Sora",sans-serif;font-size:1.02rem;display:block;line-height:1.25}
+  .float-card small{color:var(--muted);font-size:.8rem;line-height:1.35;display:block}
+  .fc1{top:6%;left:-4%}
+  .fc2{top:34%;right:-6%;animation-delay:-2s}
+  .fc3{bottom:4%;left:0;animation-delay:-4s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:34px 0 10px}
+  .stat{background:rgba(14,22,40,.72);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:center}
+  .stat b{font-family:"Sora",sans-serif;font-size:1.85rem;font-weight:800;display:block;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.84rem;font-weight:600;line-height:1.4;display:block;margin-top:5px}
+
+  /* ---------- Sections ---------- */
+  section{padding-top:88px;padding-bottom:8px}
+  .sec-head{max-width:44rem;margin-bottom:42px}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:16px;font-size:1.08rem}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Skill explorer */
+  .skill-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  .skill-tab{
+    font-family:inherit;font-weight:800;font-size:.95rem;color:var(--muted);cursor:pointer;
+    background:rgba(14,22,40,.7);border:1px solid var(--line2);border-radius:999px;
+    padding:12px 22px;min-height:48px;transition:all .2s;
+  }
+  .skill-tab:hover{color:var(--text);border-color:var(--cyan)}
+  .skill-tab[aria-selected="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 26px rgba(99,102,241,.4)}
+  .skill-panel{
+    display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start;
+    background:linear-gradient(150deg,rgba(27,38,71,.85),rgba(12,19,38,.9));
+    border:1px solid var(--line2);border-radius:24px;padding:42px;
+  }
+  .skill-panel h3{font-size:1.7rem;font-weight:800;margin-bottom:14px}
+  .skill-panel .desc{color:var(--muted);font-size:1.05rem}
+  .skill-panel .proof{margin-top:22px;padding:16px 18px;border-radius:14px;background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.25);color:#c9e8f5;font-size:.97rem}
+  .skill-panel .proof b{color:#67e8f9}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+  .chip{
+    padding:10px 16px;border-radius:999px;font-weight:700;font-size:.92rem;color:#dbe4ff;
+    background:rgba(59,130,246,.1);border:1px solid rgba(96,165,250,.32);
+  }
+  .chip.hot{background:rgba(139,92,246,.16);border-color:rgba(167,139,250,.5)}
+
+  /* Architecture flow */
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .flow-step{
+    font-family:inherit;text-align:left;cursor:pointer;color:var(--text);
+    background:rgba(14,22,40,.78);border:1px solid var(--line);border-radius:16px;padding:20px 16px;min-height:150px;
+    transition:border-color .2s,transform .2s,background .2s;position:relative;
+  }
+  .flow-step:hover{transform:translateY(-3px);border-color:var(--line2)}
+  .flow-step[aria-selected="true"]{border-color:var(--cyan);background:rgba(8,47,73,.55);box-shadow:0 12px 32px rgba(6,182,212,.16)}
+  .flow-step .num{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--cyan);font-weight:600;letter-spacing:.1em}
+  .flow-step h3{font-size:1rem;font-weight:700;margin:9px 0 6px;line-height:1.3}
+  .flow-step p{color:var(--muted);font-size:.84rem;line-height:1.45}
+  .flow-step:not(:last-child)::after{
+    content:"›";position:absolute;right:-13px;top:50%;transform:translateY(-50%);
+    color:var(--violet);font-size:1.3rem;font-weight:800;z-index:2;
+  }
+  .flow-detail{
+    margin-top:18px;border:1px solid rgba(6,182,212,.3);background:rgba(8,47,73,.32);
+    border-radius:16px;padding:24px 28px;color:#d3e6f5;font-size:1.02rem;min-height:86px;
+  }
+  .flow-detail b{color:#67e8f9}
+  .guardrail{
+    margin-top:16px;display:flex;gap:14px;align-items:flex-start;padding:20px 24px;border-radius:16px;
+    border:1px solid rgba(167,139,250,.4);background:rgba(76,29,149,.16);color:#e2d9fb;
+  }
+  .guardrail svg{flex:none;margin-top:3px}
+  .guardrail b{color:#c4b5fd}
+
+  /* Timeline */
+  .timeline{position:relative;margin-left:10px;padding-left:38px}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--violet),var(--blue),var(--cyan));opacity:.55;border-radius:2px}
+  .job{position:relative;padding:0 0 38px}
+  .job:last-child{padding-bottom:6px}
+  .job::before{
+    content:"";position:absolute;left:-38px;top:7px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(6,182,212,.55);
+  }
+  .job.now::before{border-color:var(--green);box-shadow:0 0 14px rgba(52,211,153,.7)}
+  .job-card{background:rgba(14,22,40,.72);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;transition:border-color .2s}
+  .job-card:hover{border-color:var(--line2)}
+  .job-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+  .job h3{font-size:1.28rem;font-weight:800}
+  .job .org{color:#93c5fd;font-weight:700;margin-top:3px}
+  .job .when{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--cyan);background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);padding:6px 13px;border-radius:999px;white-space:nowrap}
+  .job ul{margin:16px 0 0;padding-left:20px;color:var(--muted)}
+  .job li{margin-bottom:8px}
+  .job li b{color:var(--text)}
+  .job .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:.78rem;font-weight:700;color:#c4b5fd;background:rgba(139,92,246,.13);border:1px solid rgba(167,139,250,.35);padding:5px 12px;border-radius:999px}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="glow a" aria-hidden="true"></div>
+<div class="glow b" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Mayank Sharma — back to top">
+      <b><span class="lt">&lt;</span>Mayank<span class="ai">.AI</span> <span class="lt">/&gt;</span></b>
+      <span>Copilot Studio · Power Platform · M365 Solution Architect</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Page sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#glossary">AI Terms</a>
+      <a href="#credentials">Credentials</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i></i>Available for roles in Sweden &amp; remote Europe</span>
+        <h1><span class="grad-text">Copilot Studio</span> Solution Architect for Governed Enterprise AI</h1>
+        <p class="lede">Hi, I&rsquo;m <b>Mayank Sharma</b> — a <b>Copilot Studio Solution Architect</b>, <b>Power Platform Solution Architect</b> and <b>Microsoft 365 Solution Architect</b> with <b>15 years</b> of experience, based in <b>Stockholm</b>. I design production <b>Copilot Studio agents grounded on Azure AI Foundry</b>, architect Power Platform solutions, and lead Microsoft 365 architecture — with the governance, CoE, environment strategy, DLP and responsible-AI guardrails that let a <b>50,000+ user</b> organisation adopt AI safely at scale.</p>
+        <div class="role-pillars" aria-label="Solution architect specialisms">
+          <span>Copilot Studio Solution Architect</span>
+          <span>Power Platform Solution Architect</span>
+          <span>Microsoft 365 Solution Architect</span>
+        </div>
+        <div class="principle"><span class="q">&ldquo;</span> Great enterprise AI is not just a smart model. It is grounded knowledge, controlled actions, clear ownership and guardrails people can actually work within. <span class="q">&rdquo;</span></div>
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">Explore my work
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn ghost" href="#architecture">See the architecture</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Stockholm, Sweden</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Copilot Studio · Power Platform · M365 Solution Architect, TCS Sweden for PostNord</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>AB-100 &middot; PL-600 &middot; AI-102</span>
+        </div>
+      </div>
+
+      <div class="orbit-box" aria-hidden="true">
+        <div class="orbit">
+          <div class="ring"></div>
+          <div class="ring r2"></div>
+          <div class="node n1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.4-2 4.5V15a3 3 0 0 1-6 0v-2.5C8 11.4 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M9 21h6"/></svg>Azure AI<br/>Foundry</div>
+          <div class="node n2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f9a8d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>Copilot<br/>Studio</div>
+          <div class="node n3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>Governance<br/>&amp; DLP</div>
+          <div class="node n4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>AI<br/>Champions</div>
+          <div class="core">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+            <b>AGENT CORE</b>
+            <small>GROUNDED &middot; GOVERNED</small>
+          </div>
+        </div>
+        <div class="float-card fc1">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+          <span><b>100+ citizen makers</b><small>Coached through the AI Champions program</small></span>
+        </div>
+        <div class="float-card fc2">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 12.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span>
+          <span><b>50,000+ users</b><small>Enterprise tenant under governed AI adoption</small></span>
+        </div>
+        <div class="float-card fc3">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg></span>
+          <span><b>5,000+ apps migrated</b><small>Legacy SharePoint to SharePoint Online, in governed waves</small></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact stats -->
+    <div class="stats reveal" aria-label="Career impact in numbers">
+      <div class="stat"><b><span data-count="15">0</span></b><span>Years of experience</span></div>
+      <div class="stat"><b><span data-count="50000" data-format="k">0</span>+</b><span>Users in governed tenant</span></div>
+      <div class="stat"><b><span data-count="100">0</span>+</b><span>AI Champions coached</span></div>
+      <div class="stat"><b><span data-count="5000" data-format="comma">0</span>+</b><span>SharePoint apps migrated</span></div>
+      <div class="stat"><b><span data-count="25">0</span>%</b><span>Better resource utilisation</span></div>
+      <div class="stat"><b><span data-count="8">0</span></b><span>Microsoft &amp; Scrum certifications</span></div>
+    </div>
+  </div>
+<style>
+  /* Projects */
+  .proj-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+  .proj-filter{font-family:inherit;font-weight:800;font-size:.93rem;color:var(--muted);cursor:pointer;background:rgba(14,22,40,.7);border:1px solid var(--line2);border-radius:999px;padding:11px 21px;min-height:47px;transition:all .2s}
+  .proj-filter:hover{color:var(--text);border-color:var(--cyan)}
+  .proj-filter[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .proj{background:linear-gradient(160deg,rgba(24,35,66,.85),rgba(12,19,38,.92));border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;transition:transform .22s,border-color .22s}
+  .proj:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.45)}
+  .proj.hide{display:none}
+  .proj .cat{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;color:var(--cyan);font-weight:600;text-transform:uppercase}
+  .proj h3{font-size:1.22rem;font-weight:800;margin:11px 0 10px;line-height:1.3}
+  .proj p{color:var(--muted);font-size:.97rem;flex:1}
+  .proj .impact{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-weight:800;color:#a5f3fc;font-size:.95rem}
+  .proj .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+
+  /* Glossary */
+  .level{margin-bottom:40px}
+  .level-head{display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+  .level-badge{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.1em;color:#fff;background:var(--grad);padding:7px 15px;border-radius:999px}
+  .level-head h3{font-size:1.35rem;font-weight:800}
+  .level-head span{color:var(--muted2);font-size:.93rem;font-weight:600}
+  .term-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .term{perspective:900px;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;text-align:left;min-height:196px}
+  .term-inner{display:block;position:relative;width:100%;height:100%;min-height:196px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .term.flipped .term-inner{transform:rotateY(180deg)}
+  .term-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column}
+  .term-front{background:linear-gradient(155deg,rgba(30,41,82,.9),rgba(13,20,40,.95));border:1px solid var(--line2);justify-content:space-between}
+  .term:hover .term-front{border-color:rgba(34,211,238,.55)}
+  .term-front .t-num{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--cyan);letter-spacing:.12em}
+  .term-front h4{font-family:"Sora",sans-serif;font-size:1.32rem;font-weight:800;margin:10px 0 0;color:var(--text);line-height:1.25}
+  .term-front .hint{color:var(--muted2);font-size:.83rem;font-weight:700;display:flex;align-items:center;gap:7px}
+  .term-back{background:linear-gradient(155deg,rgba(8,47,73,.95),rgba(17,24,54,.97));border:1px solid rgba(34,211,238,.45);transform:rotateY(180deg);justify-content:center}
+  .term-back h4{font-family:"Sora",sans-serif;font-size:1.02rem;font-weight:800;color:#67e8f9;margin:0 0 9px}
+  .term-back p{color:#d7e5f7;font-size:.96rem;line-height:1.55}
+  .glossary-note{color:var(--muted2);font-size:.93rem;margin-top:6px}
+
+  /* Credentials */
+  .cred-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cred{background:rgba(14,22,40,.78);border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:transform .2s,border-color .2s}
+  .cred:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.55)}
+  .cred .code{font-family:"Sora",sans-serif;font-size:1.5rem;font-weight:800}
+  .cred p{color:var(--muted);font-size:.93rem;margin-top:7px;line-height:1.5}
+  .cred .issuer{margin-top:14px;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--cyan);text-transform:uppercase}
+  .edu{margin-top:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,rgba(76,29,149,.28),rgba(8,47,73,.35));border:1px solid var(--line2);border-radius:18px;padding:26px 30px}
+  .edu h3{font-size:1.2rem;font-weight:800}
+  .edu p{color:var(--muted)}
+
+  /* Contact */
+  .contact-card{background:linear-gradient(150deg,rgba(27,38,71,.9),rgba(10,16,34,.95));border:1px solid var(--line2);border-radius:26px;padding:52px;text-align:center;position:relative;overflow:hidden}
+  .contact-card::before{content:"";position:absolute;inset:-40% 20% auto;height:320px;background:radial-gradient(closest-side,rgba(99,102,241,.35),transparent);pointer-events:none}
+  .contact-card h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:800;position:relative}
+  .contact-card>p{color:var(--muted);max-width:38rem;margin:18px auto 0;font-size:1.08rem;position:relative}
+  .contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;position:relative}
+  .copy-btn{font-family:inherit}
+  .copied{color:#6ee7b7 !important;border-color:rgba(52,211,153,.6) !important}
+  .contact-meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:32px;color:var(--muted);font-weight:600;font-size:.96rem;position:relative}
+  .contact-meta a{color:#93c5fd;text-decoration:none;padding:8px 4px;display:inline-flex;align-items:center;min-height:40px}
+  .contact-meta a:hover{text-decoration:underline}
+  footer{padding:56px 0 44px;text-align:center;color:var(--muted2);font-size:.92rem}
+  footer b{color:var(--muted)}
+
+  /* Responsive */
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;gap:20px}
+    .orbit-box{min-height:500px;max-width:560px;margin:0 auto;width:100%}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .flow{grid-template-columns:repeat(3,1fr)}
+    .flow-step:nth-child(3)::after{display:none}
+    .proj-grid{grid-template-columns:repeat(2,1fr)}
+    .term-grid{grid-template-columns:repeat(2,1fr)}
+    .cred-grid{grid-template-columns:repeat(2,1fr)}
+    .skill-panel{grid-template-columns:1fr;gap:28px;padding:34px}
+  }
+  @media (max-width:820px){
+    .menu-btn{display:block}
+    .nav{gap:14px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+    .nav-cta{display:none}
+    .nav-links{display:none;width:100%;flex-direction:column;gap:2px;padding-bottom:14px;margin-left:0}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 12px}
+    .nav-links a.active::after{left:12px;right:auto;width:26px;bottom:7px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .hero{padding-top:52px;padding-bottom:26px}
+    .orbit-box{min-height:440px}
+    .core{width:122px;height:122px}
+    .node{width:74px;height:74px;font-size:.6rem}
+    .float-card{max-width:225px;padding:11px 14px}
+    .float-card b{font-size:.92rem}
+    .fc1{left:0;top:2%} .fc2{right:0;top:38%} .fc3{left:0;bottom:0}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    section{padding-top:64px;padding-bottom:4px}
+    .flow{grid-template-columns:1fr 1fr}
+    .flow-step{min-height:132px}
+    .flow-step::after{display:none}
+    .proj-grid{grid-template-columns:1fr}
+    .term-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .term,.term-inner{min-height:178px}
+    .term-face{padding:18px}
+    .term-front h4{font-size:1.12rem}
+    .term-back p{font-size:.9rem}
+    .cred-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .cred{padding:20px 18px}
+    .skill-panel{padding:28px 22px}
+    .timeline{padding-left:30px;margin-left:4px}
+    .job::before{left:-30px}
+    .job-card{padding:22px 20px}
+    .contact-card{padding:38px 22px}
+    .btn{width:100%;justify-content:center}
+    .contact-actions .btn{width:auto;flex:1 1 100%}
+  }
+  @media (max-width:400px){
+    .term-grid{grid-template-columns:1fr}
+    .term,.term-inner{min-height:152px}
+    .cred-grid{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+
+  <!-- ================= ABOUT / SKILLS ================= -->
+  <section id="about" class="wrap">
+    <div class="sec-head reveal">
+      <h2>About <span class="grad-text">Me</span></h2>
+      <p>I am a <b>Copilot Studio Solution Architect</b>, <b>Power Platform Solution Architect</b> and <b>Microsoft 365 Solution Architect</b> who works where AI ambition meets enterprise reality. For 15 years I have designed, governed and scaled Microsoft collaboration and low-code platforms across regulated, multinational organisations — airlines, pharma, insurance, banking-grade environments and Nordic logistics. Today I architect agentic solutions with Copilot Studio and Azure AI Foundry, Power Platform solutions across apps, automation and Dataverse, and Microsoft 365 solutions across SharePoint, Teams and Exchange — with the guardrails that make them safe to run in production.</p>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap" style="padding-top:26px">
+    <div class="sec-head reveal">
+      <h2>What I <span class="grad-text">Build &amp; Govern</span></h2>
+      <p>Solution architecture across all three areas — <b>Copilot Studio</b>, <b>Power Platform</b> and <b>Microsoft 365</b>. Pick a discipline to see the toolkit behind it, and where I have put it to work.</p>
+    </div>
+    <div class="skill-tabs reveal" role="tablist" aria-label="Skill categories">
+      <button class="skill-tab" role="tab" aria-selected="true" data-skill="ai">Copilot Studio Solution Architect</button>
+      <button class="skill-tab" role="tab" aria-selected="false" data-skill="power">Power Platform Solution Architect</button>
+      <button class="skill-tab" role="tab" aria-selected="false" data-skill="gov">Governance &amp; Security</button>
+      <button class="skill-tab" role="tab" aria-selected="false" data-skill="azure">Azure &amp; Development</button>
+      <button class="skill-tab" role="tab" aria-selected="false" data-skill="m365">Microsoft 365 Solution Architect</button>
+    </div>
+    <div class="skill-panel reveal" id="skillPanel" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= ARCHITECTURE ================= -->
+  <section id="architecture" class="wrap">
+    <div class="sec-head reveal">
+      <h2>Copilot Studio <span class="grad-text">Solution Architecture</span></h2>
+      <p>As a Copilot Studio Solution Architect, I treat a production agent as a system, not a prompt. This is the shape of the Copilot Studio, Power Platform and Microsoft 365 solutions I architect — tap each stage to see what happens there.</p>
+    </div>
+    <div class="flow reveal" id="flowSteps" role="tablist" aria-label="Agent architecture stages"></div>
+    <div class="flow-detail reveal" id="flowDetail" aria-live="polite"></div>
+    <div class="guardrail reveal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <p><b>Wrapped in responsible-AI guardrails at every layer:</b> DLP policies, information protection, access control, tenant settings for Copilot Studio, clear agent ownership, and monitoring with analytics — so adoption scales without oversharing, sprawl or surprises.</p>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience" class="wrap">
+    <div class="sec-head reveal">
+      <h2>Experience <span class="grad-text">Timeline</span></h2>
+      <p>From .NET development to enterprise AI architecture — a career spent making Microsoft platforms work for very large, very regulated organisations.</p>
+    </div>
+    <div class="timeline">
+      <article class="job now reveal">
+        <div class="job-card">
+          <div class="job-top">
+            <div><h3>Solution Architect — Copilot Studio, Power Platform &amp; Microsoft 365</h3><p class="org">TCS Sweden, for PostNord &middot; Stockholm</p></div>
+            <span class="when">Jan 2024 — Present</span>
+          </div>
+          <ul>
+            <li>Architected and delivered <b>multiple production Copilot Studio agents</b> end to end — topics, actions and conversational flows — grounding Azure AI Foundry models in SharePoint, Dataverse and enterprise knowledge, published to Teams and web with monitoring and adoption analytics.</li>
+            <li>Built custom agent actions with <b>Power Automate, REST APIs and connectors</b> so agents retrieve live data and complete real transactions, not just chat.</li>
+            <li>Lead the <b>AI Champions enablement program</b>, coaching <b>100+ citizen makers</b> to build agents safely, with guardrails and adoption policies for generative AI across business units.</li>
+            <li>Own architecture and governance of Power Platform for a <b>50,000+ user tenant</b>: CoE Starter Kit, environment strategy, DLP, access control and information protection.</li>
+            <li>Authored the enterprise admin guide and Environment Routing Guide adopted by 100+ makers; built Power BI capacity and Fabric consumption monitoring that improved resource utilisation by <b>25%</b>.</li>
+            <li>Directed the multi-wave migration of <b>5,000+ legacy SharePoint applications</b> to SharePoint Online with ShareGate and PowerShell.</li>
+          </ul>
+          <div class="tags"><span class="tag">Copilot Studio</span><span class="tag">Azure AI Foundry</span><span class="tag">RAG</span><span class="tag">CoE &amp; DLP</span><span class="tag">AI Champions</span></div>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-card">
+          <div class="job-top">
+            <div><h3>Solution Architect — Copilot Studio, Power Platform &amp; Microsoft 365</h3><p class="org">TCS, for Scandinavian Airlines (SAS) &middot; Noida</p></div>
+            <span class="when">Jul 2023 — Dec 2023</span>
+          </div>
+          <ul>
+            <li>As <b>Solution Architect for Copilot Studio, Power Platform and Microsoft 365</b> at SAS, architected <b>Copilot Studio agent solutions</b> grounded in enterprise knowledge, with topics, actions and conversational flows designed for airline operations and employee support.</li>
+            <li>Designed Copilot Studio governance alongside Power Platform environment strategy — security policies, DLP, access-control standards and tenant settings — so agents could be adopted safely at scale.</li>
+            <li>Governed Power Platform environments and streamlined support operations as Power Platform Solution Architect.</li>
+            <li>Led a Microsoft Exchange migration and optimised Microsoft 365 tenant configuration as Microsoft 365 Solution Architect, improving uptime and user satisfaction.</li>
+          </ul>
+          <div class="tags"><span class="tag">Copilot Studio Solution Architect</span><span class="tag">Power Platform Solution Architect</span><span class="tag">Microsoft 365 Solution Architect</span><span class="tag">Environment Governance</span><span class="tag">Exchange Migration</span></div>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-card">
+          <div class="job-top">
+            <div><h3>Solution Architect — Power Platform &amp; Microsoft 365</h3><p class="org">TCS Hungary, for Swiss Re &middot; Budapest</p></div>
+            <span class="when">Jan 2023 — Jun 2023</span>
+          </div>
+          <ul>
+            <li>Converted legacy workflows into governed Power Automate flows and executed the full data migration with PowerShell, preserving integrity and compliance through a seamless cutover.</li>
+            <li>Migrated SharePoint 2013 sites to SharePoint Online, modernising classic forms under enterprise governance standards.</li>
+          </ul>
+          <div class="tags"><span class="tag">Power Automate</span><span class="tag">SharePoint Online</span><span class="tag">PowerShell</span></div>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-card">
+          <div class="job-top">
+            <div><h3>Solution Architect — Power Platform &amp; Microsoft 365</h3><p class="org">TCS, for Cargill Corporation &middot; Noida</p></div>
+            <span class="when">Jan 2021 — Dec 2022</span>
+          </div>
+          <ul>
+            <li>Developed <b>20+ custom Power Apps</b> (canvas and model-driven) and Power Automate flows integrating Dataverse, Excel, Forms and SharePoint Online.</li>
+            <li>Spearheaded the governed migration of <b>~5,000 SharePoint apps</b> from on-premises 2010/2013 to SharePoint Online across 10 waves, cutting operational downtime by <b>30%</b>.</li>
+          </ul>
+          <div class="tags"><span class="tag">Power Apps</span><span class="tag">Dataverse</span><span class="tag">Migration at Scale</span></div>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-card">
+          <div class="job-top">
+            <div><h3>Solution Architect — Power Platform &amp; Microsoft 365, Regulated &amp; Global Clients</h3><p class="org">TCS, for Apollo (Germany), Takeda (Japan), Bayer (Germany) &amp; Downer Group (Australia)</p></div>
+            <span class="when">2018 — 2020</span>
+          </div>
+          <ul>
+            <li>Designed end-to-end SDLC for Power Apps and automated workflows, improving delivery efficiency by <b>35%</b>; migrated <b>400+ applications</b> to SharePoint 2019 and Office 365.</li>
+            <li>Built a chatbot integrated with the Microsoft Graph API for Office 365 search and user assistance, plus SPFx components for collaboration.</li>
+            <li>Led compliant migration of <b>120+ GxP and non-GxP applications</b> for Bayer, meeting regulated-industry auditability requirements.</li>
+            <li>Provided L2/L3 support for 80+ SharePoint applications serving 50,000+ users in a 24/7 environment, lifting support response efficiency by <b>40%</b>.</li>
+          </ul>
+          <div class="tags"><span class="tag">GxP Compliance</span><span class="tag">SPFx</span><span class="tag">Microsoft Graph</span><span class="tag">Chatbots</span></div>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-card">
+          <div class="job-top">
+            <div><h3>Earlier Career — Software Engineering</h3><p class="org">KMG Infotech &middot; Velocis Systems &middot; Sharvani Info Solutions</p></div>
+            <span class="when">2011 — 2018</span>
+          </div>
+          <ul>
+            <li>SharePoint 2007-to-2013 and Lotus Notes-to-SharePoint migrations with zero data loss; custom portals, branding and permissions.</li>
+            <li>L3 support at 99.9% uptime, and .NET application development — the engineering foundation everything since is built on.</li>
+          </ul>
+          <div class="tags"><span class="tag">.NET &amp; C#</span><span class="tag">SharePoint</span><span class="tag">Migrations</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" class="wrap">
+    <div class="sec-head reveal">
+      <h2>Selected <span class="grad-text">Work</span></h2>
+      <p>Production systems and programs, not demos. Filter by the kind of problem you are hiring for.</p>
+    </div>
+    <div class="proj-filters reveal" role="group" aria-label="Filter projects">
+      <button class="proj-filter" aria-pressed="true" data-filter="all">All work</button>
+      <button class="proj-filter" aria-pressed="false" data-filter="ai">AI Agents</button>
+      <button class="proj-filter" aria-pressed="false" data-filter="gov">Governance</button>
+      <button class="proj-filter" aria-pressed="false" data-filter="migration">Migration</button>
+      <button class="proj-filter" aria-pressed="false" data-filter="automation">Automation</button>
+    </div>
+    <div class="proj-grid reveal" id="projGrid">
+      <article class="proj" data-cat="ai">
+        <span class="cat">Copilot Studio Solution Architect &middot; PostNord</span>
+        <h3>Production Copilot Studio Agents</h3>
+        <p>End-to-end agents — topics, actions and conversational flows — grounded on Azure AI Foundry models with SharePoint and Dataverse knowledge, published to Microsoft Teams and web channels with monitoring and adoption analytics.</p>
+        <p class="impact">Live in production for a 50,000+ user enterprise</p>
+        <div class="tags"><span class="tag">Copilot Studio</span><span class="tag">Azure AI Foundry</span><span class="tag">RAG</span></div>
+      </article>
+      <article class="proj" data-cat="ai gov">
+        <span class="cat">Copilot Studio Solution Architect &middot; Enablement &middot; PostNord</span>
+        <h3>AI Champions Program</h3>
+        <p>An enablement program coaching citizen makers to build Copilot Studio agents on enterprise knowledge sources — with the guardrails, patterns and adoption policies that keep grassroots AI safe and supportable.</p>
+        <p class="impact">100+ citizen makers coached</p>
+        <div class="tags"><span class="tag">Change Management</span><span class="tag">Responsible AI</span></div>
+      </article>
+      <article class="proj" data-cat="gov">
+        <span class="cat">Power Platform Solution Architect &middot; Governance</span>
+        <h3>Power Platform CoE &amp; Guardrails</h3>
+        <p>Center of Excellence built on the CoE Starter Kit: environment strategy, DLP policies, access control, information protection and Copilot Studio tenant settings — plus the admin and routing guides makers actually follow.</p>
+        <p class="impact">Governance adopted by 100+ makers</p>
+        <div class="tags"><span class="tag">CoE Starter Kit</span><span class="tag">DLP</span><span class="tag">Environment Strategy</span></div>
+      </article>
+      <article class="proj" data-cat="migration">
+        <span class="cat">Microsoft 365 Solution Architect &middot; Migration &middot; PostNord / Cargill</span>
+        <h3>SharePoint Migration at Scale</h3>
+        <p>Multi-wave migration of legacy SharePoint applications to SharePoint Online using ShareGate and PowerShell, with access-control and content-ownership reviews built into every wave.</p>
+        <p class="impact">5,000+ apps moved &middot; downtime down 30%</p>
+        <div class="tags"><span class="tag">ShareGate</span><span class="tag">PowerShell</span><span class="tag">SharePoint Online</span></div>
+      </article>
+      <article class="proj" data-cat="automation ai">
+        <span class="cat">Power Platform Solution Architect &middot; AI Builder</span>
+        <h3>Document Intelligence Workflows</h3>
+        <p>AI Builder models — form and document processing, prediction and object detection — embedded in Power Apps and Power Automate to automate document-heavy processes in a compliant way.</p>
+        <p class="impact">Manual document handling, automated</p>
+        <div class="tags"><span class="tag">AI Builder</span><span class="tag">Power Automate</span><span class="tag">Power Apps</span></div>
+      </article>
+      <article class="proj" data-cat="gov automation">
+        <span class="cat">Power Platform Solution Architect &middot; Analytics</span>
+        <h3>Power BI &amp; Fabric Monitoring</h3>
+        <p>Enterprise-wide dashboards tracking Power BI capacity and Fabric consumption, giving platform owners proactive visibility instead of end-of-month surprises.</p>
+        <p class="impact">25% improvement in resource utilisation</p>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Fabric</span><span class="tag">Monitoring</span></div>
+      </article>
+      <article class="proj" data-cat="automation">
+        <span class="cat">Power Platform Solution Architect &middot; Cargill</span>
+        <h3>20+ Business Power Apps</h3>
+        <p>Canvas and model-driven apps with Power Automate flows integrating Dataverse, Excel, Forms and SharePoint Online — delivered inside platform governance, not around it.</p>
+        <p class="impact">20+ apps in production use</p>
+        <div class="tags"><span class="tag">Power Apps</span><span class="tag">Dataverse</span><span class="tag">Connectors</span></div>
+      </article>
+      <article class="proj" data-cat="migration gov">
+        <span class="cat">Microsoft 365 Solution Architect &middot; Bayer</span>
+        <h3>GxP Application Migration</h3>
+        <p>Compliant migration of GxP and non-GxP applications from SharePoint 2010/2013 to SharePoint Online, with the documentation and auditability a regulated pharmaceutical environment demands.</p>
+        <p class="impact">120+ regulated apps migrated</p>
+        <div class="tags"><span class="tag">GxP</span><span class="tag">Compliance</span><span class="tag">Auditability</span></div>
+      </article>
+      <article class="proj" data-cat="ai automation">
+        <span class="cat">Copilot Studio &amp; Microsoft 365 Solution Architect &middot; Takeda</span>
+        <h3>Graph-Powered Assistant</h3>
+        <p>A chatbot integrated with the Microsoft Graph API delivering advanced Office 365 search and user assistance, alongside SPFx components that lifted collaboration and engagement.</p>
+        <p class="impact">Smarter search, inside the flow of work</p>
+        <div class="tags"><span class="tag">Microsoft Graph</span><span class="tag">SPFx</span><span class="tag">Chatbot</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= GLOSSARY ================= -->
+  <section id="glossary" class="wrap">
+    <div class="sec-head reveal">
+      <h2>20 AI Terms <span class="grad-text">Every Builder Should Know</span></h2>
+      <p>The vocabulary behind the agents I build with Copilot Studio and Azure AI Foundry — in plain English, from first principles to advanced agentic systems. Tap any card to flip it.</p>
+    </div>
+    <div id="glossaryLevels" class="reveal"></div>
+    <p class="glossary-note">Knowing these twenty ideas is most of what separates &ldquo;we added a chatbot&rdquo; from an AI system you can trust in production.</p>
+  </section>
+
+  <!-- ================= CREDENTIALS ================= -->
+  <section id="credentials" class="wrap">
+    <div class="sec-head reveal">
+      <h2>Certifications &amp; <span class="grad-text">Education</span></h2>
+      <p>Expert-level Microsoft credentials across agentic AI, Power Platform architecture and Azure AI engineering.</p>
+    </div>
+    <div class="cred-grid reveal">
+      <div class="cred"><span class="code grad-text">AB-100</span><p>Agentic AI Business Solutions Architect — Expert</p><p class="issuer">Microsoft Certified</p></div>
+      <div class="cred"><span class="code grad-text">PL-600</span><p>Power Platform Solution Architect — Expert</p><p class="issuer">Microsoft Certified</p></div>
+      <div class="cred"><span class="code grad-text">AI-102</span><p>Azure AI Engineer — Associate</p><p class="issuer">Microsoft Certified</p></div>
+      <div class="cred"><span class="code grad-text">AZ-204</span><p>Azure Developer — Associate</p><p class="issuer">Microsoft Certified</p></div>
+      <div class="cred"><span class="code grad-text">PL-200</span><p>Power Platform Functional Consultant</p><p class="issuer">Microsoft Certified</p></div>
+      <div class="cred"><span class="code grad-text">PL-100</span><p>Power Platform App Maker</p><p class="issuer">Microsoft Certified</p></div>
+      <div class="cred"><span class="code grad-text">PL-900</span><p>Power Platform Fundamentals</p><p class="issuer">Microsoft Certified</p></div>
+      <div class="cred"><span class="code grad-text">PSM I</span><p>Professional Scrum Master I</p><p class="issuer">Scrum.org</p></div>
+    </div>
+    <div class="edu reveal">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>
+      <div>
+        <h3>Bachelor of Technology (B.Tech)</h3>
+        <p>Uttar Pradesh Technical University &middot; plus SharePoint Server Core &amp; Advanced Solutions certifications (70-488, 70-489)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="wrap" style="padding-bottom:30px">
+    <div class="contact-card reveal">
+      <h2>Let&rsquo;s build AI your organisation<br/>can <span class="grad-text">actually trust</span></h2>
+      <p>I&rsquo;m available for <b>Copilot Studio Solution Architect</b>, <b>Power Platform Solution Architect</b> and <b>Microsoft 365 Solution Architect</b> roles in Sweden or remote across Europe — permanent or consultant. If you are scaling agents, standing up a CoE, or untangling governance, I would love to talk.</p>
+      <div class="contact-actions">
+        <a class="btn primary" href="mailto:mayank1986sharma@gmail.com?subject=Opportunity%20for%20Mayank%20Sharma">Email me
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </a>
+        <button class="btn ghost copy-btn" id="copyEmail" type="button">Copy email address</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/mayanksharmatcs" target="_blank" rel="noopener">LinkedIn
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <div class="contact-meta">
+        <span>Stockholm, Sweden</span>
+        <a href="mailto:mayank1986sharma@gmail.com">mayank1986sharma@gmail.com</a>
+        <a href="https://www.linkedin.com/in/mayanksharmatcs" target="_blank" rel="noopener">linkedin.com/in/mayanksharmatcs</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Mayank Sharma</b> &middot; Copilot Studio, Power Platform &amp; Microsoft 365 Solution Architect &middot; Stockholm</p>
+    <p style="margin-top:6px">Copilot Studio &middot; Azure AI Foundry &middot; Power Platform Governance &middot; Microsoft 365</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    menuBtn.textContent = open ? "✕" : "☰";
+  });
+  navLinks.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded","false");
+      menuBtn.setAttribute("aria-label","Open navigation menu");
+      menuBtn.textContent = "☰";
+    }
+  });
+
+  /* Active nav highlighting */
+  var links = Array.prototype.slice.call(navLinks.querySelectorAll("a"));
+  var byId = {};
+  links.forEach(function(a){ byId[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && byId[en.target.id]) {
+          links.forEach(function(a){ a.classList.remove("active"); });
+          byId[en.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    Object.keys(byId).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) navObs.observe(el);
+    });
+  }
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function(el){ revObs.observe(el); });
+  }
+
+  /* Animated counters */
+  function formatVal(v, fmt){
+    if (fmt === "k") return Math.round(v/1000) + ",000";
+    if (fmt === "comma") return Math.round(v).toLocaleString("en-US");
+    return String(Math.round(v));
+  }
+  function runCounter(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var fmt = el.getAttribute("data-format") || "";
+    if (reduced) { el.textContent = formatVal(target, fmt); return; }
+    var start = null, dur = 1500;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatVal(target * eased, fmt);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reduced) {
+    var cObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { runCounter(en.target); cObs.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function(el){ cObs.observe(el); });
+  } else {
+    counters.forEach(runCounter);
+  }
+
+  /* Skill explorer */
+  var SKILLS = {
+    ai: {
+      title: "Copilot Studio Solution Architect",
+      desc: "As a Copilot Studio Solution Architect, I design agents that do real work: grounded in enterprise knowledge, able to call tools and complete transactions, and observable once they are live. From topic design and trigger accuracy to model choice on Azure AI Foundry, I own the agent end to end.",
+      proof: "<b>In production:</b> multiple Copilot Studio agents at PostNord, grounded in SharePoint and Dataverse, acting through Power Automate, REST APIs, connectors and MCP.",
+      chips: ["Copilot Studio agents, topics & actions","Azure AI Foundry model deployment","RAG with Azure AI Search","Azure OpenAI","Knowledge sources: SharePoint & Dataverse","MCP & tool calling","AI Builder models","Prompt flow & orchestration","Agent analytics & monitoring"]
+    },
+    power: {
+      title: "Power Platform Solution Architect",
+      desc: "As a Power Platform Solution Architect, I architect the full low-code stack to enterprise standards: apps people enjoy using, automations that survive audit, and analytics that drive decisions — all inside a governed platform rather than a shadow-IT sprawl.",
+      proof: "<b>In production:</b> 20+ Power Apps for Cargill, governed Power Automate estates for Swiss Re, and platform ownership for a 50,000+ user tenant.",
+      chips: ["Power Apps — canvas & model-driven","Power Automate","Power BI & Fabric monitoring","Dataverse","Custom connectors","AI Builder","CoE Starter Kit","Power Platform administration"]
+    },
+    gov: {
+      title: "Governance, Security & Responsible AI",
+      desc: "Adoption without governance is just risk with better marketing. I build the guardrails — environment strategy, DLP, access control and information protection — that let thousands of makers move fast without oversharing data or losing ownership.",
+      proof: "<b>In production:</b> enterprise AI governance covering Copilot Studio tenant settings, DLP and agent-maker guardrails for a 50,000+ user organisation.",
+      chips: ["Center of Excellence (CoE)","Environment strategy & routing","DLP policies","Access control & data classification","Information protection","Responsible-AI guardrails","Auditability & compliance","Maker enablement at scale"]
+    },
+    azure: {
+      title: "Azure & Development",
+      desc: "When low-code reaches its edge, I drop to code: APIs, functions and integrations in Python and C#, with Azure services doing the heavy lifting behind the agent.",
+      proof: "<b>In production:</b> custom agent actions over REST APIs, Azure Functions and Logic Apps, plus PowerShell automation behind migrations of thousands of applications.",
+      chips: ["Python","C#","REST APIs & custom connectors","Azure Functions","Azure Logic Apps","Azure AI Search","SPFx","PowerShell","SQL Server","Visual Studio & VS Code"]
+    },
+    m365: {
+      title: "Microsoft 365 Solution Architect",
+      desc: "As a Microsoft 365 Solution Architect, I bring fifteen years of SharePoint and Microsoft 365 depth: governance, migration and modernisation for some of the most regulated tenants in the world — pharma GxP, insurance, airlines and logistics.",
+      proof: "<b>In production:</b> 5,000+ applications migrated to SharePoint Online, 120+ GxP apps for Bayer, and L2/L3 support for 80+ apps serving 50,000+ users.",
+      chips: ["SharePoint Online governance","SharePoint migration (ShareGate)","Microsoft Teams agent publishing","Microsoft Graph API","Exchange migration","Tenant configuration","Content ownership reviews"]
+    }
+  };
+  var skillPanel = document.getElementById("skillPanel");
+  function renderSkill(key){
+    var s = SKILLS[key];
+    var chips = s.chips.map(function(c, i){
+      return '<span class="chip' + (i < 3 ? " hot" : "") + '">' + c + "</span>";
+    }).join("");
+    skillPanel.innerHTML =
+      "<div><h3>" + s.title + '</h3><p class="desc">' + s.desc + '</p><p class="proof">' + s.proof + "</p></div>" +
+      '<div class="chips">' + chips + "</div>";
+  }
+  var skillTabs = document.querySelectorAll(".skill-tab");
+  skillTabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      skillTabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      renderSkill(tab.getAttribute("data-skill"));
+    });
+  });
+  renderSkill("ai");
+
+  /* Architecture flow */
+  var FLOW = [
+    { t:"Enterprise Knowledge", s:"SharePoint, Dataverse & business data", d:"<b>Start with what the organisation already knows.</b> Policies, procedures, product data and records live in SharePoint, Dataverse and line-of-business systems. The agent is only as trustworthy as the knowledge it can reach — and the permissions on it." },
+    { t:"Retrieval (RAG)", s:"Azure AI Search finds the right passages", d:"<b>Retrieval-augmented generation.</b> Content is chunked, embedded and indexed in Azure AI Search, so each question pulls back the few passages that actually answer it — with sources the user can verify." },
+    { t:"Model Layer", s:"Azure AI Foundry & Azure OpenAI", d:"<b>The reasoning engine, under your control.</b> Models deployed through Azure AI Foundry give enterprise data boundaries, content filters and the freedom to route each task to the right model for cost and quality." },
+    { t:"Copilot Studio Agent", s:"Topics, knowledge & conversation design", d:"<b>Where the agent takes shape.</b> In Copilot Studio I design topics, knowledge sources and conversational flows, then tune trigger accuracy in the test canvas before anything reaches users." },
+    { t:"Actions & Tools", s:"REST APIs, MCP, connectors, Power Automate", d:"<b>Agents that act, not just answer.</b> Through REST APIs, MCP servers, connectors and Power Automate flows, the agent fetches live data, raises requests and completes transactions in real systems." },
+    { t:"Channels & Insight", s:"Teams, web, monitoring & analytics", d:"<b>Published where people work.</b> Agents ship to Microsoft Teams and web channels, with monitoring and analytics tracking adoption, answer quality and AI risk after launch." }
+  ];
+  var flowBox = document.getElementById("flowSteps");
+  var flowDetail = document.getElementById("flowDetail");
+  FLOW.forEach(function(step, i){
+    var b = document.createElement("button");
+    b.className = "flow-step";
+    b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.innerHTML = '<span class="num">STEP 0' + (i+1) + "</span><h3>" + step.t + "</h3><p>" + step.s + "</p>";
+    b.addEventListener("click", function(){
+      flowBox.querySelectorAll(".flow-step").forEach(function(x){ x.setAttribute("aria-selected","false"); });
+      b.setAttribute("aria-selected","true");
+      flowDetail.innerHTML = step.d;
+    });
+    flowBox.appendChild(b);
+  });
+  flowDetail.innerHTML = FLOW[0].d;
+
+  /* Project filter */
+  var filters = document.querySelectorAll(".proj-filter");
+  var projects = document.querySelectorAll("#projGrid .proj");
+  filters.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filters.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      projects.forEach(function(card){
+        var cats = (card.getAttribute("data-cat") || "").split(" ");
+        card.classList.toggle("hide", f !== "all" && cats.indexOf(f) === -1);
+      });
+    });
+  });
+
+  /* Glossary — 20 AI terms in 5 levels */
+  var LEVELS = [
+    { n:"Level 1", title:"Understand AI", sub:"How a language model actually thinks", terms:[
+      ["LLM","A large language model: software trained on vast amounts of text so it can predict, generate and reason with language — the brain inside tools like Copilot."],
+      ["Tokens","The small chunks of text a model reads and writes, roughly three-quarters of a word each. Everything a model sees is counted — and billed — in tokens."],
+      ["Context Window","How much text the model can hold in mind at once: your question, the conversation so far and any documents you gave it. Fill it, and the oldest parts fall away."],
+      ["Inference","The moment a trained model is actually used to produce an answer. Training builds the model once; inference is every reply it ever gives."]
+    ]},
+    { n:"Level 2", title:"Connect AI to Your App", sub:"Wiring a model into real software", terms:[
+      ["API","The doorway your app uses to talk to a model: send a request with your prompt, get the model's reply back. Every AI feature is built on this exchange."],
+      ["System Prompt","Standing instructions given to the model before the user says anything — its role, tone and rules. It is how you turn a general model into your assistant."],
+      ["Temperature","A dial for randomness. Low temperature gives focused, repeatable answers; high temperature gives varied, creative ones. Facts want it low."],
+      ["Hallucination","When a model states something false with complete confidence. It is predicting plausible text, not checking facts — which is why grounding matters."]
+    ]},
+    { n:"Level 3", title:"Give AI Your Knowledge", sub:"Grounding answers in your own data", terms:[
+      ["Embeddings","Turning text into lists of numbers that capture meaning, so similar ideas end up close together. This is how machines search by meaning, not just keywords."],
+      ["Chunking","Splitting long documents into smaller passages before indexing them, so search can return the exact paragraph that answers a question instead of a whole file."],
+      ["Vector Database","A store built to search embeddings at speed, finding the passages whose meaning is closest to a question. Azure AI Search plays this role in my architectures."],
+      ["RAG","Retrieval-augmented generation: look up relevant passages from your own knowledge first, then let the model answer using them. It is the main cure for hallucination."]
+    ]},
+    { n:"Level 4", title:"Make AI Reliable", sub:"Quality, safety, speed and cost", terms:[
+      ["Fine-tuning","Training a model further on your own examples to specialise its behaviour or style. Powerful, but often unnecessary if good prompts and RAG already get you there."],
+      ["Guardrails","The rules wrapped around a model — content filters, DLP, access control, approval steps — that keep it helpful without leaking data or going off-script."],
+      ["Latency","How long the user waits for an answer. Every retrieval, tool call and token adds time, so good architecture is partly the art of staying fast."],
+      ["Model Routing","Sending each task to the model that fits it best: a small, cheap model for simple questions, a frontier model for hard reasoning. Quality up, bill down."]
+    ]},
+    { n:"Level 5", title:"Advanced AI Systems", sub:"Agents that act, measured and orchestrated", terms:[
+      ["Evals","Systematic tests that score an AI system against expected answers before and after release. If you cannot measure quality, you are guessing at it."],
+      ["Tool Calling","Letting the model invoke functions — look up an order, create a ticket, run a calculation — instead of only producing text. This is where chat becomes action."],
+      ["MCP","Model Context Protocol: a shared standard for connecting models to tools and data sources, so integrations are built once and reused across agents."],
+      ["AI Workflows","Chaining model calls, tools and human approvals into a multi-step process — the pattern behind agentic systems that complete real business tasks end to end."]
+    ]}
+  ];
+  var glossBox = document.getElementById("glossaryLevels");
+  var termNum = 0;
+  LEVELS.forEach(function(level){
+    var sec = document.createElement("div");
+    sec.className = "level";
+    var cards = level.terms.map(function(pair){
+      termNum++;
+      var num = (termNum < 10 ? "0" : "") + termNum;
+      return '<button type="button" class="term" aria-pressed="false" aria-label="' + pair[0] + ' — tap to reveal definition">' +
+        '<span class="term-inner">' +
+          '<span class="term-face term-front"><span><span class="t-num">TERM ' + num + '</span><h4>' + pair[0] + '</h4></span>' +
+          '<span class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>Tap to flip</span></span>' +
+          '<span class="term-face term-back"><h4>' + pair[0] + '</h4><p>' + pair[1] + '</p></span>' +
+        '</span></button>';
+    }).join("");
+    sec.innerHTML =
+      '<div class="level-head"><span class="level-badge">' + level.n.toUpperCase() + '</span><h3>' + level.title + '</h3><span>' + level.sub + '</span></div>' +
+      '<div class="term-grid">' + cards + "</div>";
+    glossBox.appendChild(sec);
+  });
+  glossBox.addEventListener("click", function(e){
+    var card = e.target.closest(".term");
+    if (!card) return;
+    var flipped = card.classList.toggle("flipped");
+    card.setAttribute("aria-pressed", flipped ? "true" : "false");
+  });
+
+  /* Copy email */
+  var copyBtn = document.getElementById("copyEmail");
+  copyBtn.addEventListener("click", function(){
+    var email = "mayank1986sharma@gmail.com";
+    function done(){
+      copyBtn.textContent = "Copied ✓";
+      copyBtn.classList.add("copied");
+      setTimeout(function(){
+        copyBtn.textContent = "Copy email address";
+        copyBtn.classList.remove("copied");
+      }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = email;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err) { copyBtn.textContent = email; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Constellation background */
+  var canvas = document.getElementById("stars");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d");
+    var W, H, pts = [], raf = null;
+    function resize(){
+      W = canvas.width = document.documentElement.clientWidth;
+      H = canvas.height = document.documentElement.clientHeight;
+      var count = Math.min(90, Math.floor(W * H / 22000));
+      pts = [];
+      for (var i = 0; i < count; i++) {
+        pts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+          r: Math.random() * 1.6 + .5,
+          c: Math.random() < .25 ? "34,211,238" : "139,92,246"
+        });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + p.c + ",.75)";
+        ctx.fill();
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx*dx + dy*dy;
+          if (d < 13000) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = "rgba(99,102,241," + (0.13 * (1 - d/13000)) + ")";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    resize();
+    draw();
+    var resizeTimer;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 200);
+    });
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+      else if (!raf) draw();
+    });
+  }
+})();
+</script>
+</body>
+</html>
