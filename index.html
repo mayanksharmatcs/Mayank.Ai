@@ -386,6 +386,73 @@
   footer{padding:56px 0 44px;text-align:center;color:var(--muted2);font-size:.92rem}
   footer b{color:var(--muted)}
 
+  /* About expansion */
+  .about-lead{font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.5;font-weight:700;color:var(--text);max-width:62rem}
+  .about-lead .grad-text{font-weight:800}
+  .about-intro{display:grid;grid-template-columns:1.55fr .85fr;gap:28px;align-items:start;margin-top:34px}
+  .about-copy p{color:var(--muted);font-size:1.06rem;margin-bottom:18px}
+  .about-copy p b{color:var(--text)}
+  .about-copy p:last-child{margin-bottom:0}
+  .about-glance{background:linear-gradient(155deg,rgba(27,38,71,.92),rgba(10,16,34,.96));border:1px solid var(--line2);border-radius:22px;padding:28px}
+  .about-glance h3{font-size:1.05rem;letter-spacing:.02em;margin-bottom:18px}
+  .glance-row{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+  .glance-row:first-of-type{border-top:none;padding-top:2px}
+  .glance-row b{font-family:"Sora",sans-serif;font-size:1.35rem;line-height:1.15;white-space:nowrap}
+  .glance-row span{color:var(--muted);font-size:.92rem;text-align:right;line-height:1.45}
+  .about-subhead{margin:54px 0 8px}
+  .about-subhead h3{font-size:clamp(1.55rem,3vw,2.1rem);font-weight:800}
+  .about-subhead p{color:var(--muted);margin-top:10px;max-width:46rem}
+  .acc-list{margin-top:24px;display:grid;gap:14px}
+  .acc{background:rgba(14,22,40,.78);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s}
+  .acc:hover{border-color:var(--line2)}
+  .acc[open]{border-color:rgba(34,211,238,.42);background:linear-gradient(155deg,rgba(22,33,62,.88),rgba(11,18,36,.94))}
+  .acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:22px 26px;min-height:64px}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+  .acc .acc-num{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:600;color:var(--cyan);letter-spacing:.1em;flex:none}
+  .acc summary h4{font-family:"Sora",sans-serif;font-size:1.14rem;font-weight:800;line-height:1.3;flex:1}
+  .acc summary small{display:block;font-family:"Manrope",sans-serif;font-weight:600;color:var(--muted2);font-size:.88rem;margin-top:3px;line-height:1.4}
+  .acc .acc-icon{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:1.25rem;line-height:1;transition:transform .25s}
+  .acc[open] .acc-icon{transform:rotate(45deg)}
+  .acc-body{padding:2px 26px 28px 70px}
+  .acc-body>p{color:var(--muted);margin-bottom:16px;max-width:62rem}
+  .acc-body>p:last-child{margin-bottom:0;margin-top:18px}
+  .about-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px}
+  .about-list li{color:#cbd6f2;font-size:.98rem;line-height:1.5;padding-left:22px;position:relative}
+  .about-list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+  .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+  .ach{background:rgba(14,22,40,.78);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .ach b{font-family:"Sora",sans-serif;font-size:1.55rem;display:block;line-height:1.15;margin-bottom:10px}
+  .ach p{color:var(--muted);font-size:.95rem;line-height:1.55}
+  .phil-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+  .phil{background:linear-gradient(160deg,rgba(30,41,82,.85),rgba(12,19,38,.94));border:1px solid var(--line);border-radius:18px;padding:24px 20px}
+  .phil .phil-num{font-family:"JetBrains Mono",monospace;color:var(--cyan);font-size:.78rem;letter-spacing:.12em;font-weight:600}
+  .phil h4{font-family:"Sora",sans-serif;font-size:1.08rem;font-weight:800;margin:12px 0 10px;line-height:1.3}
+  .phil p{color:var(--muted);font-size:.92rem;line-height:1.55}
+  .about-closing{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .about-closing p{color:var(--muted);background:rgba(14,22,40,.66);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+  .about-closing p b{color:var(--text)}
+  .cert-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .cert-pill{font-family:"Sora",sans-serif;font-weight:800;font-size:1.02rem;padding:13px 22px;border-radius:999px;border:1px solid rgba(167,139,250,.5);background:rgba(139,92,246,.13);color:#e9e4ff}
+  .core-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .core-cloud .chip{font-size:.88rem;padding:9px 15px}
+  @media (max-width:1020px){
+    .about-intro{grid-template-columns:1fr}
+    .ach-grid{grid-template-columns:repeat(2,1fr)}
+    .phil-grid{grid-template-columns:repeat(2,1fr)}
+    .phil:last-child{grid-column:span 2}
+  }
+  @media (max-width:600px){
+    .acc summary{padding:19px 18px;gap:12px}
+    .acc-body{padding:2px 18px 24px}
+    .about-list{grid-template-columns:1fr;gap:9px}
+    .ach-grid{grid-template-columns:1fr}
+    .phil-grid{grid-template-columns:1fr}
+    .phil:last-child{grid-column:auto}
+    .about-closing{grid-template-columns:1fr}
+    .glance-row b{font-size:1.18rem}
+  }
+
   /* Responsive */
   @media (max-width:1020px){
     .hero-grid{grid-template-columns:1fr;gap:20px}
@@ -453,9 +520,240 @@
 
   <!-- ================= ABOUT / SKILLS ================= -->
   <section id="about" class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head reveal" style="max-width:62rem;margin-bottom:0">
       <h2>About <span class="grad-text">Me</span></h2>
-      <p>I am a <b>Copilot Studio Solution Architect</b>, <b>Power Platform Solution Architect</b> and <b>Microsoft 365 Solution Architect</b> who works where AI ambition meets enterprise reality. For 15 years I have designed, governed and scaled Microsoft collaboration and low-code platforms across regulated, multinational organisations — for a Nordic customer in logistics, a Nordic customer in aviation, and European customers in pharma, insurance and banking-grade environments. Today I architect agentic solutions with Copilot Studio and Azure AI Foundry, Power Platform solutions across apps, automation and Dataverse, and Microsoft 365 solutions across SharePoint, Teams and Exchange — with the guardrails that make them safe to run in production.</p>
+      <p class="about-lead" style="margin-top:22px">I help organisations scale productivity, automation, and innovation through <span class="grad-text">Enterprise AI, Generative AI, Agentic AI, Power Platform, Microsoft 365, and intelligent automation</span> — with enterprise architecture, security, and governance built in from day one.</p>
+    </div>
+
+    <div class="about-intro reveal">
+      <div class="about-copy">
+        <p>As an <b>Enterprise AI &amp; Solution Architect</b> with <b>15+ years of experience in the Microsoft ecosystem</b>, I design, architect, and govern enterprise technology solutions that connect business strategy with emerging AI capabilities. My focus is on transforming AI investments into scalable, secure, production-ready solutions that deliver measurable business outcomes.</p>
+        <p>I specialise in moving organisations <b>beyond AI experimentation</b> towards enterprise-wide AI adoption, intelligent agents, knowledge-driven applications, and autonomous business processes.</p>
+        <p>I currently own <b>Power Platform architecture and governance</b> for an enterprise environment supporting <b>50,000+ users</b>. I also design and deliver production <b>Copilot Studio agents</b> integrated with Azure AI Foundry models, enterprise knowledge sources, and business processes.</p>
+        <p>My experience combines enterprise solution architecture, Generative AI, Agentic AI, Microsoft cloud technologies, automation, platform governance, and digital transformation — for a Nordic customer in Sweden and European customers across regulated industries.</p>
+      </div>
+      <aside class="about-glance" aria-label="About Mayank Sharma at a glance">
+        <h3>At a glance</h3>
+        <div class="glance-row"><b class="grad-text">15+ years</b><span>in the Microsoft ecosystem</span></div>
+        <div class="glance-row"><b class="grad-text">50,000+</b><span>users in the enterprise environment I govern</span></div>
+        <div class="glance-row"><b class="grad-text">100+</b><span>citizen makers enabled through AI Champions</span></div>
+        <div class="glance-row"><b class="grad-text">5,000+</b><span>SharePoint applications migrated to SharePoint Online</span></div>
+        <div class="glance-row"><b class="grad-text">Global</b><span>delivery across Europe, the US, Japan, and Australia</span></div>
+      </aside>
+    </div>
+
+    <div class="about-subhead reveal">
+      <h3>Architecture <span class="grad-text">Expertise</span></h3>
+      <p>Seven disciplines, one connected architecture. Open each area to see the focus behind it.</p>
+    </div>
+
+    <div class="acc-list reveal">
+      <details class="acc" open>
+        <summary><span class="acc-num">01</span><h4>Enterprise AI &amp; Generative AI Architecture<small>The complete enterprise AI lifecycle — model selection to governance</small></h4><span class="acc-icon" aria-hidden="true">+</span></summary>
+        <div class="acc-body">
+          <p>My architecture focus covers the complete enterprise AI lifecycle, including model selection, solution design, data integration, orchestration, deployment, evaluation, monitoring, and governance.</p>
+          <ul class="about-list">
+            <li>Generative AI and Large Language Models (LLMs)</li>
+            <li>Small Language Models (SLMs) and foundation models</li>
+            <li>GPT, Llama, Phi, Mistral and other model ecosystems</li>
+            <li>Azure AI Foundry and Azure OpenAI</li>
+            <li>Model selection, deployment and inference strategies</li>
+            <li>Prompt Engineering and Context Engineering</li>
+            <li>System prompts, function calling and structured outputs</li>
+            <li>Model grounding and enterprise knowledge integration</li>
+            <li>Fine-tuning and model customisation concepts</li>
+            <li>Multimodal AI covering text, image, audio and document intelligence</li>
+            <li>Token optimisation, model routing and inference cost management</li>
+            <li>Model evaluation, benchmarking and response quality assessment</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-num">02</span><h4>Retrieval-Augmented Generation (RAG) &amp; Enterprise Knowledge<small>Grounded answers from trusted organisational information</small></h4><span class="acc-icon" aria-hidden="true">+</span></summary>
+        <div class="acc-body">
+          <p>I focus on architecting enterprise knowledge solutions that combine LLM capabilities with trusted organisational information, enabling AI applications to deliver contextual, relevant, and grounded responses.</p>
+          <ul class="about-list">
+            <li>End-to-end RAG architecture and ingestion pipelines</li>
+            <li>Document ingestion, extraction, parsing and preprocessing</li>
+            <li>Document chunking, metadata enrichment and indexing</li>
+            <li>Embedding models and vector representations</li>
+            <li>Vector databases and vector indexing</li>
+            <li>Azure AI Search and enterprise knowledge retrieval</li>
+            <li>Semantic Search, Vector Search and Hybrid Search</li>
+            <li>Metadata filtering and relevance scoring</li>
+            <li>Reranking and contextual retrieval</li>
+            <li>Advanced RAG and Agentic RAG patterns</li>
+            <li>Graph RAG and knowledge graph integration</li>
+            <li>Grounded generation, citations and source attribution</li>
+            <li>Retrieval evaluation and hallucination reduction</li>
+            <li>Enterprise knowledge integration with SharePoint, Microsoft 365 and business systems</li>
+          </ul>
+          <p>My objective is to design RAG solutions that securely connect enterprise information with AI models, improving knowledge discovery, employee productivity, decision-making, and business process efficiency.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-num">03</span><h4>Agentic AI &amp; Multi-Agent Architecture<small>Goal-oriented agents that reason, plan, and execute controlled workflows</small></h4><span class="acc-icon" aria-hidden="true">+</span></summary>
+        <div class="acc-body">
+          <p>I am particularly interested in the evolution of AI from traditional conversational assistants towards intelligent, goal-oriented agents capable of reasoning, planning, interacting with tools, collaborating, and executing controlled business workflows.</p>
+          <ul class="about-list">
+            <li>Enterprise AI Agent Architecture</li>
+            <li>Agentic AI and autonomous workflow design</li>
+            <li>Microsoft Copilot Studio and custom AI agents</li>
+            <li>Multi-Agent Systems and Agent Orchestration</li>
+            <li>Supervisor and orchestrator architecture patterns</li>
+            <li>Microsoft Agent Framework</li>
+            <li>Semantic Kernel</li>
+            <li>LangChain and LangGraph</li>
+            <li>Model Context Protocol (MCP) and MCP Servers</li>
+            <li>Agent-to-Agent (A2A) communication concepts</li>
+            <li>Tool Calling and API integrations</li>
+            <li>Planning, reasoning and task execution</li>
+            <li>Short-term and long-term agent memory</li>
+            <li>Human-in-the-loop approval workflows</li>
+            <li>Intelligent workflow automation</li>
+            <li>Enterprise system and application integration</li>
+          </ul>
+          <p>I see MCP as an important integration approach for connecting AI agents with enterprise tools, APIs, services, and contextual information through standardised interfaces. I am interested in architecting multi-agent ecosystems where specialised agents collaborate under controlled orchestration, access enterprise knowledge, interact with business applications, and execute tasks with appropriate security and human oversight.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-num">04</span><h4>Azure AI &amp; Microsoft AI Ecosystem<small>Secure, scalable AI across Azure, Microsoft 365, and Power Platform</small></h4><span class="acc-icon" aria-hidden="true">+</span></summary>
+        <div class="acc-body">
+          <ul class="about-list">
+            <li>Azure AI Foundry and Foundry Models</li>
+            <li>Azure OpenAI Service</li>
+            <li>Azure AI Search</li>
+            <li>Azure AI Services</li>
+            <li>Microsoft Copilot Studio</li>
+            <li>Microsoft 365 Copilot and extensibility</li>
+            <li>Microsoft Agent Framework</li>
+            <li>Semantic Kernel</li>
+            <li>Microsoft Graph and API integrations</li>
+            <li>Power Platform and AI Builder</li>
+            <li>Microsoft Fabric and enterprise data integration</li>
+            <li>SharePoint Online as an enterprise knowledge source</li>
+            <li>Azure cloud architecture and enterprise integrations</li>
+          </ul>
+          <p>I focus on combining Azure AI capabilities with Microsoft 365, Power Platform, and enterprise data platforms to deliver secure, scalable AI experiences.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-num">05</span><h4>AI Engineering, LLMOps &amp; Production Architecture<small>Beyond the proof of concept — reliable, observable, repeatable</small></h4><span class="acc-icon" aria-hidden="true">+</span></summary>
+        <div class="acc-body">
+          <p>Enterprise AI requires more than a successful proof of concept. It requires reliable engineering practices, repeatable deployment processes, observability, testing, and continuous improvement.</p>
+          <ul class="about-list">
+            <li>LLMOps and MLOps practices</li>
+            <li>AI application lifecycle management</li>
+            <li>Prompt Flow and AI experimentation</li>
+            <li>Model evaluation and performance benchmarking</li>
+            <li>RAG evaluation and retrieval quality</li>
+            <li>AI observability, tracing and monitoring</li>
+            <li>Prompt versioning and testing</li>
+            <li>Model deployment and inference optimisation</li>
+            <li>Model routing and fallback strategies</li>
+            <li>AI application scalability and reliability</li>
+            <li>Token usage and operational cost optimisation</li>
+            <li>API management and integration architecture</li>
+            <li>CI/CD and DevOps for AI applications</li>
+            <li>Production readiness and lifecycle governance</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-num">06</span><h4>Enterprise AI Governance, Security &amp; Responsible AI<small>Governance embedded into architecture from day one</small></h4><span class="acc-icon" aria-hidden="true">+</span></summary>
+        <div class="acc-body">
+          <p>I believe AI governance must be embedded into enterprise architecture from day one.</p>
+          <ul class="about-list">
+            <li>Enterprise AI Governance and Responsible AI</li>
+            <li>AI security and risk management</li>
+            <li>Identity, authentication and authorisation</li>
+            <li>Role-Based Access Control (RBAC)</li>
+            <li>Data privacy and information protection</li>
+            <li>Prompt injection protection and content safety</li>
+            <li>AI guardrails and human oversight</li>
+            <li>Data Loss Prevention (DLP)</li>
+            <li>Secure enterprise knowledge retrieval</li>
+            <li>Access-aware RAG architecture</li>
+            <li>Auditability and compliance considerations</li>
+            <li>AI monitoring and operational controls</li>
+            <li>Scalable and sustainable AI adoption</li>
+          </ul>
+          <p>My objective is to ensure that enterprise AI solutions are not only intelligent but also secure, governed, transparent, and aligned with organisational policies.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-num">07</span><h4>Power Platform &amp; Microsoft 365 Enterprise Architecture<small>Connecting AI innovation with established enterprise platforms</small></h4><span class="acc-icon" aria-hidden="true">+</span></summary>
+        <div class="acc-body">
+          <p>Alongside my AI architecture focus, I bring extensive experience in designing, administering, and governing Microsoft enterprise platforms.</p>
+          <ul class="about-list">
+            <li>Power Platform Architecture and Administration</li>
+            <li>Power Apps and Power Automate</li>
+            <li>Microsoft Copilot Studio</li>
+            <li>AI Builder and Intelligent Document Processing</li>
+            <li>Center of Excellence (CoE) Starter Kit</li>
+            <li>Environment Strategy and Environment Routing</li>
+            <li>Managed Environments and governance controls</li>
+            <li>Data Loss Prevention (DLP) policies</li>
+            <li>Citizen Developer Enablement</li>
+            <li>AI Champions Programmes</li>
+            <li>Power BI and Microsoft Fabric capacity monitoring</li>
+            <li>SharePoint Online architecture and migration</li>
+            <li>Microsoft 365 modernisation</li>
+            <li>Enterprise automation and digital transformation</li>
+          </ul>
+          <p>This combination allows me to connect AI innovation with established enterprise platforms, business applications, data sources, and organisational governance frameworks.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="about-subhead reveal">
+      <h3>Selected Enterprise <span class="grad-text">Achievements</span></h3>
+    </div>
+    <div class="ach-grid reveal">
+      <div class="ach"><b class="grad-text">50,000+</b><p>Own Power Platform architecture and governance for an enterprise environment supporting 50,000+ users.</p></div>
+      <div class="ach"><b class="grad-text">CoE</b><p>Established CoE frameworks, DLP policies, environment strategies, and enterprise governance standards.</p></div>
+      <div class="ach"><b class="grad-text">100+</b><p>Authored an Environment Routing Guide adopted by more than 100 makers.</p></div>
+      <div class="ach"><b class="grad-text">100+</b><p>Enabled 100+ citizen makers through AI Champions and structured Copilot Studio adoption programmes.</p></div>
+      <div class="ach"><b class="grad-text">Production</b><p>Designed and delivered production Copilot Studio agents for enterprise knowledge and business process automation.</p></div>
+      <div class="ach"><b class="grad-text">25%</b><p>Improved Power BI and Microsoft Fabric resource utilisation by 25% through monitoring and capacity optimisation.</p></div>
+      <div class="ach"><b class="grad-text">5,000+</b><p>Led the migration of 5,000+ SharePoint applications to SharePoint Online.</p></div>
+      <div class="ach"><b class="grad-text">Global</b><p>Delivered enterprise technology solutions for multinational organisations across Europe, the US, Japan, and Australia.</p></div>
+    </div>
+
+    <div class="about-subhead reveal">
+      <h3>My Architecture <span class="grad-text">Philosophy</span></h3>
+      <p>I believe successful enterprise AI architecture is built on five fundamental principles:</p>
+    </div>
+    <div class="phil-grid reveal">
+      <div class="phil"><span class="phil-num">PRINCIPLE 01</span><h4>Business-driven AI</h4><p>Start with business challenges and measurable outcomes rather than technology experimentation.</p></div>
+      <div class="phil"><span class="phil-num">PRINCIPLE 02</span><h4>Grounded intelligence</h4><p>Connect AI models with trusted enterprise knowledge through RAG, semantic search, vector retrieval, and secure data integration.</p></div>
+      <div class="phil"><span class="phil-num">PRINCIPLE 03</span><h4>Agentic automation</h4><p>Design intelligent agents that can reason, interact with tools, collaborate, and execute business processes with appropriate human oversight.</p></div>
+      <div class="phil"><span class="phil-num">PRINCIPLE 04</span><h4>Enterprise governance</h4><p>Embed security, identity, data protection, responsible AI, and compliance into every architecture layer.</p></div>
+      <div class="phil"><span class="phil-num">PRINCIPLE 05</span><h4>Scalability &amp; sustainability</h4><p>Design AI platforms that can scale across users, departments, and business functions while maintaining performance, reliability, and cost efficiency.</p></div>
+    </div>
+    <div class="about-closing reveal">
+      <p>My strength lies in <b>bridging business needs, enterprise architecture, and AI engineering</b>: designing intelligent agents, integrating enterprise knowledge, establishing governance frameworks, and enabling teams to adopt emerging technologies securely and sustainably.</p>
+      <p>I am passionate about helping organisations move beyond AI experimentation and unlock the full potential of <b>Generative AI, Agentic AI, Microsoft Copilot, MCP-based integrations, multi-agent architectures, enterprise RAG, and intelligent business automation</b> — the next generation of enterprise AI, where AI agents collaborate with people and business systems to transform how organisations operate.</p>
+    </div>
+
+    <div class="about-subhead reveal">
+      <h3>Certifications</h3>
+    </div>
+    <div class="cert-row reveal" aria-label="Certifications">
+      <span class="cert-pill">PL-600</span><span class="cert-pill">AB-100</span><span class="cert-pill">AI-102</span><span class="cert-pill">AZ-204</span><span class="cert-pill">PL-200</span><span class="cert-pill">PL-100</span><span class="cert-pill">PSM I</span>
+    </div>
+
+    <div class="about-subhead reveal">
+      <h3>Core Technologies <span class="grad-text">&amp; Expertise</span></h3>
+    </div>
+    <div class="core-cloud reveal" aria-label="Core technologies and expertise">
+      <span class="chip hot">Enterprise AI Architecture</span><span class="chip hot">Agentic AI</span><span class="chip hot">Generative AI</span><span class="chip">LLMs</span><span class="chip">SLMs</span><span class="chip hot">RAG</span><span class="chip">Advanced RAG</span><span class="chip">Agentic RAG</span><span class="chip">Graph RAG</span><span class="chip hot">Azure AI Foundry</span><span class="chip">Azure OpenAI</span><span class="chip">Azure AI Search</span><span class="chip">Vector Databases</span><span class="chip">Embeddings</span><span class="chip">Semantic Search</span><span class="chip">Hybrid Search</span><span class="chip hot">MCP</span><span class="chip">A2A</span><span class="chip">Semantic Kernel</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Microsoft Agent Framework</span><span class="chip hot">Multi-Agent Systems</span><span class="chip">AI Orchestration</span><span class="chip hot">Copilot Studio</span><span class="chip">Microsoft 365 Copilot</span><span class="chip hot">Power Platform</span><span class="chip">AI Builder</span><span class="chip">AI Governance</span><span class="chip">Responsible AI</span><span class="chip">LLMOps</span><span class="chip">MLOps</span><span class="chip">Prompt Engineering</span><span class="chip">Context Engineering</span><span class="chip">Power BI</span><span class="chip">Microsoft Fabric</span><span class="chip">SharePoint Online</span><span class="chip">Enterprise Architecture</span><span class="chip">Digital Transformation</span>
     </div>
   </section>
 
